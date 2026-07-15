@@ -125,7 +125,7 @@ def train_target(args):
 if __name__ == '__main__':
     cpu_num = 8
     torch.set_num_threads(cpu_num)
-    data_name_list = ['Zhou2016']  # 'BNCI2014001', 'BNCI2014004', 'Zhou2016', 'MI1-7', 'BNCI2014002'
+    data_name_list = ['BNCI2014001']  # BCI Competition IV 2a
     dct = pd.DataFrame(columns=['dataset', 'avg', 'std', 's0', 's1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 's10', 's11', 's12', 's13'])
     for data_name in data_name_list:
         weight = 1

@@ -7,6 +7,7 @@
 ## Scope
 
 - 删除 `utils/network.py` 中对当前仓库不存在的 `ShallowConvNet_V2`、`DBConformer_V2` 和 `IFMambaNet` 的导入。
+- 将仅供 MAML 分支使用的 `learn2learn` 导入移入对应函数，避免普通 DBConformer 运行依赖该可选包。
 - 将 `DBConformer_CO.py`、`DBConformer_CV.py`、`DBConformer_LOSO.py` 的默认 `data_name_list` 改为 `['BNCI2014001']`。
 - 保留 DBConformer 的网络结构、数据预处理、标签映射和训练超参数不变。
 - 不提交本地大型数据文件 `data/BNCI2014001/X.npy`；该文件单独使用 Git LFS 管理。

@@ -34,6 +34,7 @@ Expected: the import test fails with `ModuleNotFoundError` for `models.ShallowCo
 
 **Files:**
 - Modify: `utils/network.py:16,24,28`
+- Modify: `utils/utils.py:19,22,667,768`
 - Modify: `DBConformer_CO.py:129`
 - Modify: `DBConformer_CV.py:128`
 - Modify: `DBConformer_LOSO.py:118`
@@ -47,6 +48,8 @@ from models.ShallowConvNet_V2 import ShallowConvNetV2
 from models.DBConformer_V2 import DBConformerV2
 from models.IFMambaNet import IFMambaNet
 ```
+
+Also remove the top-level `learn2learn` imports from `utils/utils.py` and place those two imports inside the existing `if 'MAML' in args.method:` blocks in `data_loader` and `data_loader_within`.
 
 - [ ] **Step 2: Change all three default dataset lists**
 
@@ -81,7 +84,7 @@ git diff --check
 git status --short
 ```
 
-Expected: source changes are limited to `utils/network.py` and the three entry points; `data/BNCI2014001/X.npy` remains untracked and is not staged.
+Expected: source changes are limited to `utils/network.py`, `utils/utils.py`, and the three entry points; `data/BNCI2014001/X.npy` remains untracked and is not staged.
 
 - [ ] **Step 2: Run independent import and data smoke checks**
 
@@ -102,4 +105,4 @@ Run:
 git diff -- utils/network.py DBConformer_CO.py DBConformer_CV.py DBConformer_LOSO.py
 ```
 
-Expected: only the three unavailable imports are removed and the three dataset lists are changed.
+Expected: the three unavailable imports and top-level optional `learn2learn` imports are removed, the MAML imports are localized, and the three dataset lists are changed.

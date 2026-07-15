@@ -16,10 +16,8 @@ from torch.utils.data.sampler import WeightedRandomSampler
 import moabb
 from sklearn import preprocessing
 import mne
-import learn2learn as l2l
 from sklearn.metrics import balanced_accuracy_score, accuracy_score, roc_auc_score
 from scipy.linalg import fractional_matrix_power
-from learn2learn.data.transforms import NWays, KShots, LoadData
 import torch.fft as fft
 
 from utils.alg_utils import EA, EA_online
@@ -664,6 +662,9 @@ def data_loader(Xs=None, Ys=None, Xt=None, Yt=None, args=None):
 
     # for meta/few-shot
     if 'MAML' in args.method:
+        import learn2learn as l2l
+        from learn2learn.data.transforms import NWays, KShots, LoadData
+
         train_dataset = l2l.data.MetaDataset(data_src)
         dset_loaders['source-meta'] = l2l.data.TaskDataset(train_dataset,
                                            task_transforms=[
@@ -765,6 +766,9 @@ def data_loader_within(Xs=None, Ys=None, Xt=None, Yt=None, args=None):
 
     # for meta/few-shot
     if 'MAML' in args.method:
+        import learn2learn as l2l
+        from learn2learn.data.transforms import NWays, KShots, LoadData
+
         train_dataset = l2l.data.MetaDataset(data_src)
         dset_loaders['source-meta'] = l2l.data.TaskDataset(train_dataset,
                                            task_transforms=[
